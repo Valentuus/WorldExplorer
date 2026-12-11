@@ -4,11 +4,41 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:WorldExplorer"
-    Title="WorldExplorer">
+    xmlns:views="clr-namespace:WorldExplorer.Views"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.TabBarBackgroundColor="#FFFFFF"
+    Shell.TabBarForegroundColor="#7351DF"
+    Shell.TabBarTitleColor="#7351DF"
+    Shell.TabBarUnselectedColor="#9289AA"
+    Title="GeoQuest">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <TabBar>
+
+        <ShellContent
+            Title="Home"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="HomePage" />
+
+        <ShellContent
+            Title="Explore"
+            ContentTemplate="{DataTemplate views:ExplorePage}"
+            Route="ExplorePage" />
+
+        <ShellContent
+            Title="Play"
+            ContentTemplate="{DataTemplate views:PlayPage}"
+            Route="PlayPage" />
+
+        <ShellContent
+            Title="Results"
+            ContentTemplate="{DataTemplate views:ResultsPage}"
+            Route="ResultsPage" />
+
+        <ShellContent
+            Title="Settings"
+            ContentTemplate="{DataTemplate views:SettingsPage}"
+            Route="SettingsPage" />
+
+    </TabBar>
 
 </Shell>
