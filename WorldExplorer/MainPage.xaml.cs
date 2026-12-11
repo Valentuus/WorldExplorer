@@ -1,24 +1,38 @@
-﻿namespace WorldExplorer
+﻿
+using WorldExplorer.Views;
+
+namespace WorldExplorer
 {
     public partial class MainPage : ContentPage
     {
-        int count = 0;
-
         public MainPage()
         {
             InitializeComponent();
         }
 
-        private void OnCounterClicked(object? sender, EventArgs e)
+        private async void Explore_Clicked(object sender, EventArgs e)
         {
-            count++;
+            await Shell.Current.GoToAsync("//ExplorePage");
+        }
 
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
+        private async void Quiz_Clicked(object sender, EventArgs e)
+        {
+            if (sender is Button button &&
+                button.CommandParameter is string mode)
+            {
+                await Shell.Current.GoToAsync(
+                    $"{nameof(QuizPage)}?mode={mode}");
+            }
+        }
 
-            SemanticScreenReader.Announce(CounterBtn.Text);
+        private async void Compare_Clicked(object sender, EventArgs e)
+        {
+            await Shell.Current.GoToAsync(nameof(ComparePage));
+        }
+
+        private async void Favourites_Clicked(object sender, EventArgs e)
+        {
+            await Shell.Current.GoToAsync(nameof(FavouritesPage));
         }
     }
 }

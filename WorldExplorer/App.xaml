@@ -1,14 +1,34 @@
-﻿<?xml version = "1.0" encoding = "UTF-8" ?>
-<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:local="clr-namespace:WorldExplorer"
-             x:Class="WorldExplorer.App">
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:WorldExplorer"
+    xmlns:controls="clr-namespace:WorldExplorer.Controls"
+    x:Class="WorldExplorer.App">
+
     <Application.Resources>
         <ResourceDictionary>
+
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
-                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml"/>
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+
+            <ControlTemplate x:Key="MainPageTemplate">
+
+                <Grid RowDefinitions="*,Auto">
+
+                    <ContentPresenter Grid.Row="0"/>
+
+                    <controls:BottomNavigationBar
+                        Grid.Row="1"
+                        ActiveTab="{TemplateBinding Title}"/>
+
+                </Grid>
+
+            </ControlTemplate>
+
         </ResourceDictionary>
     </Application.Resources>
+
 </Application>

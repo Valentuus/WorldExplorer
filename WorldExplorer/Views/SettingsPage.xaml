@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="WorldExplorer.Views.SettingsPage"
-             Title="SettingsPage">
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="WorldExplorer.Views.SettingsPage"
+    Title="Settings"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False"
+    ControlTemplate="{StaticResource MainPageTemplate}"
+    BackgroundColor="{AppThemeBinding Light=#F5F3FF, Dark=#1D1930}">
     <VerticalStackLayout>
         <Label 
             Text="Welcome to .NET MAUI!"
