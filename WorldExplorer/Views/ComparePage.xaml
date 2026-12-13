@@ -1,12 +1,245 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="WorldExplorer.Views.ComparePage"
-             Title="ComparePage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="WorldExplorer.Views.ComparePage"
+    Title="Compare"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False"
+    ControlTemplate="{StaticResource MainPageTemplate}"
+    BackgroundColor="{AppThemeBinding Light=#F5F3FF, Dark=#1D1930}">
+
+    <ContentPage.Resources>
+
+        <Style x:Key="ComparisonCard" TargetType="Border">
+            <Setter Property="StrokeThickness" Value="0"/>
+            <Setter Property="StrokeShape" Value="RoundRectangle 16"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="BackgroundColor"
+                    Value="{AppThemeBinding Light=White, Dark=#302847}"/>
+        </Style>
+
+        <Style x:Key="ComparisonTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="HorizontalTextAlignment" Value="Center"/>
+            <Setter Property="TextColor"
+                    Value="{AppThemeBinding Light=#81779A, Dark=#B9B0D1}"/>
+        </Style>
+
+        <Style x:Key="ComparisonValue" TargetType="Label">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="HorizontalTextAlignment" Value="Center"/>
+            <Setter Property="LineBreakMode" Value="WordWrap"/>
+            <Setter Property="TextColor"
+                    Value="{AppThemeBinding Light=#382D69, Dark=White}"/>
+        </Style>
+
+        <Style x:Key="HigherValue"
+               TargetType="Label"
+               BasedOn="{StaticResource ComparisonValue}">
+            <Setter Property="TextColor"
+                    Value="{AppThemeBinding Light=#278247, Dark=#8FE0A3}"/>
+        </Style>
+
+        <Style x:Key="CountryPickerStyle" TargetType="Picker">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="TitleColor"
+                    Value="{AppThemeBinding Light=#81779A, Dark=#B9B0D1}"/>
+            <Setter Property="TextColor"
+                    Value="{AppThemeBinding Light=#382D69, Dark=White}"/>
+        </Style>
+
+    </ContentPage.Resources>
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="16"
+            MaximumWidthRequest="1000"
+            HorizontalOptions="Fill">
+
+            <!-- Back button -->
+
+            <Button
+                Text="← Back"
+                HorizontalOptions="Start"
+                BackgroundColor="Transparent"
+                TextColor="{AppThemeBinding Light=#7351DF, Dark=#A58AFB}"
+                Clicked="Back_Clicked"/>
+
+            <!-- Page header -->
+
+            <Label
+                Text="Compare nations"
+                FontSize="32"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light=#7351DF, Dark=#A58AFB}"/>
+
+            <Label
+                Text="Discover how countries differ."
+                FontSize="15"
+                TextColor="{AppThemeBinding Light=#81779A, Dark=#B9B0D1}"/>
+
+            <!-- Country selection -->
+
+            <Grid
+                ColumnDefinitions="*,*"
+                ColumnSpacing="12">
+
+                <Border
+                    Grid.Column="0"
+                    Style="{StaticResource ComparisonCard}">
+
+                    <VerticalStackLayout Spacing="5">
+
+                        <Label
+                            Text="First country"
+                            Style="{StaticResource ComparisonTitle}"/>
+
+                        <Picker
+                            x:Name="FirstCountryPicker"
+                            Title="Select country"
+                            Style="{StaticResource CountryPickerStyle}"
+                            IsEnabled="False"
+                            SelectedIndexChanged="CountrySelection_Changed"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <Border
+                    Grid.Column="1"
+                    Style="{StaticResource ComparisonCard}">
+
+                    <VerticalStackLayout Spacing="5">
+
+                        <Label
+                            Text="Second country"
+                            Style="{StaticResource ComparisonTitle}"/>
+
+                        <Picker
+                            x:Name="SecondCountryPicker"
+                            Title="Select country"
+                            Style="{StaticResource CountryPickerStyle}"
+                            IsEnabled="False"
+                            SelectedIndexChanged="CountrySelection_Changed"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+            </Grid>
+
+            <!-- Loading and status -->
+
+            <ActivityIndicator
+                x:Name="LoadingIndicator"
+                IsVisible="False"
+                IsRunning="False"
+                Color="#7351DF"/>
+
+            <Label
+                x:Name="StatusLabel"
+                HorizontalTextAlignment="Center"
+                FontSize="15"
+                TextColor="{AppThemeBinding Light=#81779A, Dark=#B9B0D1}"/>
+
+            <Button
+                x:Name="RetryButton"
+                Text="Try again"
+                BackgroundColor="#7351DF"
+                TextColor="White"
+                CornerRadius="12"
+                IsVisible="False"
+                Clicked="Retry_Clicked"/>
+
+            <!-- Comparison results -->
+
+            <VerticalStackLayout
+                x:Name="ComparisonPanel"
+                Spacing="12"
+                IsVisible="False">
+
+                <!-- Country flags and names -->
+
+                <Grid
+                    ColumnDefinitions="*,*"
+                    ColumnSpacing="12">
+
+                    <Border
+                        Grid.Column="0"
+                        Style="{StaticResource ComparisonCard}">
+
+                        <VerticalStackLayout Spacing="12">
+
+                            <Grid HeightRequest="100">
+
+                                <Label
+                                    Text="Flag unavailable"
+                                    Style="{StaticResource ComparisonTitle}"
+                                    VerticalOptions="Center"/>
+
+                                <Image
+                                    x:Name="FirstFlag"
+                                    Aspect="AspectFit"/>
+
+                            </Grid>
+
+                            <Label
+                                x:Name="FirstCountryName"
+                                Style="{StaticResource ComparisonValue}"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <Border
+                        Grid.Column="1"
+                        Style="{StaticResource ComparisonCard}">
+
+                        <VerticalStackLayout Spacing="12">
+
+                            <Grid HeightRequest="100">
+
+                                <Label
+                                    Text="Flag unavailable"
+                                    Style="{StaticResource ComparisonTitle}"
+                                    VerticalOptions="Center"/>
+
+                                <Image
+                                    x:Name="SecondFlag"
+                                    Aspect="AspectFit"/>
+
+                            </Grid>
+
+                            <Label
+                                x:Name="SecondCountryName"
+                                Style="{StaticResource ComparisonValue}"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </Grid>
+
+                <Label
+                    Text="Green indicates the higher numerical value."
+                    FontSize="12"
+                    HorizontalTextAlignment="Center"
+                    TextColor="{AppThemeBinding Light=#81779A, Dark=#B9B0D1}"/>
+
+                <!-- Dynamically generated comparison rows -->
+
+                <VerticalStackLayout
+                    x:Name="ComparisonRows"
+                    Spacing="12"/>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
 </ContentPage>
