@@ -88,6 +88,46 @@ namespace WorldExplorer.Models
             !string.IsNullOrWhiteSpace(Cca3)
                 ? Cca3
                 : CommonName;
+
+        [JsonIgnore]
+        public string PopulationText =>
+    Population?.ToString("N0") ?? "Unknown";
+
+        [JsonIgnore]
+        public string AreaText =>
+            Area.HasValue
+                ? $"{Area.Value:N0} km²"
+                : "Unknown";
+
+        [JsonIgnore]
+        public string CurrenciesText =>
+            Currencies != null && Currencies.Count > 0
+                ? string.Join(", ", Currencies.Select(currency =>
+                    $"{currency.Name} {currency.Symbol}".Trim()))
+                : "Unknown";
+
+        [JsonIgnore]
+        public string RegionText =>
+            string.Join(" · ", new[] { Region, Subregion }
+                .Where(value => !string.IsNullOrWhiteSpace(value)));
+
+        [JsonIgnore]
+        public string UnMemberText =>
+            UnMember.HasValue
+                ? (UnMember.Value ? "Yes" : "No")
+                : "Unknown";
+
+        [JsonIgnore]
+        public string LandlockedText =>
+            Landlocked.HasValue
+                ? (Landlocked.Value ? "Yes" : "No")
+                : "Unknown";
+
+        [JsonIgnore]
+        public string CountryCodeText =>
+            string.IsNullOrWhiteSpace(Cca3)
+                ? "N/A"
+                : Cca3;
     }
 
 

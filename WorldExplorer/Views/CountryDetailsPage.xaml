@@ -1,12 +1,331 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="WorldExplorer.Views.CountryDetailsPage"
-             Title="CountryDetailsPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:WorldExplorer.Models"
+    x:Class="WorldExplorer.Views.CountryDetailsPage"
+    x:DataType="models:Country"
+    Title="Country details"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False"
+    ControlTemplate="{StaticResource MainPageTemplate}"
+    BackgroundColor="{AppThemeBinding Light=#F5F3FF, Dark=#1D1930}">
+
+    <ContentPage.Resources>
+
+        <Style x:Key="InfoCard" TargetType="Border">
+            <Setter Property="StrokeThickness" Value="0"/>
+            <Setter Property="StrokeShape" Value="RoundRectangle 18"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
+
+        <Style x:Key="CardTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style x:Key="CardValue" TargetType="Label">
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+        </Style>
+
+        <Style x:Key="SectionTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="21"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="TextColor"
+                    Value="{AppThemeBinding Light=#382D69, Dark=White}"/>
+        </Style>
+
+    </ContentPage.Resources>
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="18"
+            MaximumWidthRequest="850"
+            HorizontalOptions="Fill">
+
+            <!-- Back button -->
+
+            <Button
+                Text="← Back"
+                HorizontalOptions="Start"
+                BackgroundColor="Transparent"
+                TextColor="{AppThemeBinding Light=#7351DF, Dark=#A58AFB}"
+                FontSize="16"
+                Clicked="Back_Clicked"/>
+
+            <!-- Country header -->
+
+            <Border
+                Style="{StaticResource InfoCard}"
+                BackgroundColor="{AppThemeBinding Light=White, Dark=#302847}">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Grid
+                        WidthRequest="200"
+                        HeightRequest="130"
+                        HorizontalOptions="Center">
+
+                        <Border
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 10"
+                            BackgroundColor="#E7DFFF">
+
+                            <Label
+                                Text="Flag unavailable"
+                                TextColor="#81779A"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>
+
+                            <Border.Triggers>
+                                <DataTrigger
+                                    TargetType="Border"
+                                    Binding="{Binding FlagUrl}"
+                                    Value="">
+                                    <Setter Property="IsVisible"
+                                            Value="True"/>
+                                </DataTrigger>
+                            </Border.Triggers>
+
+                        </Border>
+
+                        <Image
+                            Source="{Binding FlagUrl}"
+                            Aspect="AspectFit"/>
+
+                    </Grid>
+
+                    <Label
+                        Text="{Binding CommonName}"
+                        FontSize="34"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center"
+                        TextColor="{AppThemeBinding Light=#382D69, Dark=White}"/>
+
+                    <Label
+                        Text="{Binding OfficialName}"
+                        FontSize="15"
+                        HorizontalTextAlignment="Center"
+                        TextColor="{AppThemeBinding Light=#81779A, Dark=#B9B0D1}"/>
+
+                    <Label
+                        Text="{Binding RegionText}"
+                        FontSize="15"
+                        HorizontalTextAlignment="Center"
+                        TextColor="{AppThemeBinding Light=#7351DF, Dark=#A58AFB}"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <!-- Favourite button -->
+
+            <Button
+                x:Name="FavouriteButton"
+                Text="♡ Add to favourites"
+                BackgroundColor="#F4D7ED"
+                TextColor="#9F438A"
+                FontSize="17"
+                FontAttributes="Bold"
+                CornerRadius="16"
+                HeightRequest="55"
+                IsEnabled="False"
+                Clicked="Favourite_Clicked"/>
+
+            <!-- Country overview -->
+
+            <Label
+                Text="Country overview"
+                Style="{StaticResource SectionTitle}"/>
+
+            <Grid
+                ColumnDefinitions="*,*"
+                RowDefinitions="Auto,Auto"
+                ColumnSpacing="12"
+                RowSpacing="12">
+
+                <!-- Capital -->
+
+                <Border
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Style="{StaticResource InfoCard}"
+                    BackgroundColor="#D8ECFF">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            Text="Capital"
+                            Style="{StaticResource CardTitle}"
+                            TextColor="#2766AA"/>
+
+                        <Label
+                            Text="{Binding CapitalName}"
+                            Style="{StaticResource CardValue}"
+                            TextColor="#2766AA"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- Population -->
+
+                <Border
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Style="{StaticResource InfoCard}"
+                    BackgroundColor="#D3F0D4">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            Text="Population"
+                            Style="{StaticResource CardTitle}"
+                            TextColor="#367740"/>
+
+                        <Label
+                            Text="{Binding PopulationText}"
+                            Style="{StaticResource CardValue}"
+                            TextColor="#367740"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- Area -->
+
+                <Border
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Style="{StaticResource InfoCard}"
+                    BackgroundColor="#FFE1B9">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            Text="Area"
+                            Style="{StaticResource CardTitle}"
+                            TextColor="#A76020"/>
+
+                        <Label
+                            Text="{Binding AreaText}"
+                            Style="{StaticResource CardValue}"
+                            TextColor="#A76020"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- Currencies -->
+
+                <Border
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Style="{StaticResource InfoCard}"
+                    BackgroundColor="#F4D7ED">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            Text="Currencies"
+                            Style="{StaticResource CardTitle}"
+                            TextColor="#9F438A"/>
+
+                        <Label
+                            Text="{Binding CurrenciesText}"
+                            Style="{StaticResource CardValue}"
+                            TextColor="#9F438A"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+            </Grid>
+
+            <!-- Languages -->
+
+            <Border
+                Style="{StaticResource InfoCard}"
+                BackgroundColor="{AppThemeBinding Light=White, Dark=#302847}">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="Languages"
+                        Style="{StaticResource SectionTitle}"/>
+
+                    <Label
+                        Text="{Binding LanguagesText}"
+                        FontSize="17"
+                        TextColor="{AppThemeBinding Light=#382D69, Dark=White}"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <!-- Additional information -->
+
+            <Border
+                Style="{StaticResource InfoCard}"
+                BackgroundColor="{AppThemeBinding Light=White, Dark=#302847}">
+
+                <VerticalStackLayout Spacing="16">
+
+                    <Label
+                        Text="Additional information"
+                        Style="{StaticResource SectionTitle}"/>
+
+                    <Grid
+                        ColumnDefinitions="*,Auto"
+                        RowDefinitions="Auto,Auto,Auto"
+                        RowSpacing="14">
+
+                        <Label
+                            Grid.Row="0"
+                            Text="Country code"
+                            FontSize="16"/>
+
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Text="{Binding CountryCodeText}"
+                            FontSize="16"
+                            FontAttributes="Bold"/>
+
+                        <Label
+                            Grid.Row="1"
+                            Text="UN member"
+                            FontSize="16"/>
+
+                        <Label
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Text="{Binding UnMemberText}"
+                            FontSize="16"
+                            FontAttributes="Bold"/>
+
+                        <Label
+                            Grid.Row="2"
+                            Text="Landlocked"
+                            FontSize="16"/>
+
+                        <Label
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Text="{Binding LandlockedText}"
+                            FontSize="16"
+                            FontAttributes="Bold"/>
+
+                    </Grid>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
 </ContentPage>

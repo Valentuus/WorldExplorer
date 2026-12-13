@@ -199,5 +199,40 @@ namespace WorldExplorer.Views
         {
             await LoadCountriesAsync();
         }
+
+
+        // Open selected country details
+
+        private async void Country_Selected(
+            object sender, SelectionChangedEventArgs e)
+        {
+            if (e.CurrentSelection.FirstOrDefault()
+                is not Country country)
+            {
+                return;
+            }
+
+            CountryList.SelectedItem = null;
+
+            try
+            {
+                var parameters = new ShellNavigationQueryParameters
+                {
+                    { "Country", country }
+                };
+
+                await Shell.Current.GoToAsync(
+                    nameof(CountryDetailsPage), parameters);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+
+                await DisplayAlertAsync(
+                    "Error",
+                    "Unable to open country details.",
+                    "OK");
+            }
+        }
     }
 }

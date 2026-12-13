@@ -124,7 +124,8 @@
         <CollectionView
             Grid.Row="4"
             x:Name="CountryList"
-            SelectionMode="None">
+            SelectionMode="Single"
+            SelectionChanged="Country_Selected">
 
             <CollectionView.ItemsLayout>
 
