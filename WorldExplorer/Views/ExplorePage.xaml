@@ -2,6 +2,7 @@
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:WorldExplorer.Models"
     x:Class="WorldExplorer.Views.ExplorePage"
     Title="Explore"
     Shell.NavBarIsVisible="False"
@@ -9,32 +10,208 @@
     ControlTemplate="{StaticResource MainPageTemplate}"
     BackgroundColor="{AppThemeBinding Light=#F5F3FF, Dark=#1D1930}">
 
-    <VerticalStackLayout Padding="25" Spacing="20">
+    <Grid
+        RowDefinitions="Auto,Auto,Auto,Auto,*"
+        Padding="20"
+        RowSpacing="14"
+        MaximumWidthRequest="1000"
+        HorizontalOptions="Fill">
 
-        <Label
-            Text="Explore the world"
-            FontSize="30"
-            FontAttributes="Bold"
-            TextColor="#9675F5"/>
+        <!-- Page header -->
 
-        <Button
-            Text="Load countries"
-            BackgroundColor="#7351DF"
-            TextColor="White"
-            CornerRadius="14"
-            Clicked="LoadCountries_Clicked"/>
+        <VerticalStackLayout Grid.Row="0" Spacing="5">
 
-        <ActivityIndicator
-            x:Name="LoadingIndicator"
-            IsRunning="False"
-            IsVisible="False"
-            Color="#7351DF"/>
+            <Label
+                Text="Explore the world"
+                FontSize="32"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light=#7351DF, Dark=#A58AFB}"/>
 
-        <Label
-            x:Name="StatusLabel"
-            Text="Countries have not been loaded yet."
-            FontSize="18"/>
+            <Label
+                Text="Discover countries and territories."
+                FontSize="15"
+                TextColor="{AppThemeBinding Light=#81779A, Dark=#B9B0D1}"/>
 
-    </VerticalStackLayout>
+        </VerticalStackLayout>
+
+        <!-- Search -->
+
+        <Border
+            Grid.Row="1"
+            StrokeThickness="0"
+            StrokeShape="RoundRectangle 14"
+            BackgroundColor="{AppThemeBinding Light=White, Dark=#302847}">
+
+            <SearchBar
+                x:Name="CountrySearchBar"
+                Placeholder="Search countries..."
+                BackgroundColor="Transparent"
+                TextColor="{AppThemeBinding Light=#382D69, Dark=White}"
+                PlaceholderColor="{AppThemeBinding Light=#81779A, Dark=#B9B0D1}"
+                TextChanged="Search_TextChanged"/>
+
+        </Border>
+
+        <!-- Filters and sorting -->
+
+        <Grid
+            Grid.Row="2"
+            ColumnDefinitions="*,*"
+            ColumnSpacing="12">
+
+            <Border
+                Grid.Column="0"
+                Padding="8,0"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 12"
+                BackgroundColor="{AppThemeBinding Light=White, Dark=#302847}">
+
+                <Picker
+                    x:Name="RegionPicker"
+                    Title="Select region"
+                    FontSize="14"
+                    TextColor="{AppThemeBinding Light=#382D69, Dark=White}"
+                    SelectedIndexChanged="Filter_Changed"/>
+
+            </Border>
+
+            <Border
+                Grid.Column="1"
+                Padding="8,0"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 12"
+                BackgroundColor="{AppThemeBinding Light=White, Dark=#302847}">
+
+                <Picker
+                    x:Name="SortPicker"
+                    Title="Sort countries"
+                    FontSize="14"
+                    TextColor="{AppThemeBinding Light=#382D69, Dark=White}"
+                    SelectedIndexChanged="Filter_Changed"/>
+
+            </Border>
+
+        </Grid>
+
+        <!-- Loading status -->
+
+        <VerticalStackLayout Grid.Row="3" Spacing="8">
+
+            <ActivityIndicator
+                x:Name="LoadingIndicator"
+                IsVisible="False"
+                IsRunning="False"
+                Color="#9675F5"/>
+
+            <Label
+                x:Name="StatusLabel"
+                FontSize="14"
+                TextColor="{AppThemeBinding Light=#81779A, Dark=#B9B0D1}"/>
+
+            <Button
+                x:Name="RetryButton"
+                Text="Try again"
+                IsVisible="False"
+                BackgroundColor="#7351DF"
+                TextColor="White"
+                CornerRadius="12"
+                Clicked="Retry_Clicked"/>
+
+        </VerticalStackLayout>
+
+        <!-- Country list -->
+
+        <CollectionView
+            Grid.Row="4"
+            x:Name="CountryList"
+            SelectionMode="None">
+
+            <CollectionView.ItemsLayout>
+
+                <LinearItemsLayout
+                    Orientation="Vertical"
+                    ItemSpacing="10"/>
+
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate x:DataType="models:Country">
+
+                    <Border
+                        Padding="14"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 16"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#302847}">
+
+                        <Grid
+                            ColumnDefinitions="76,*"
+                            ColumnSpacing="16">
+
+                            <!-- Flag with placeholder -->
+
+                            <Grid
+                                Grid.Column="0"
+                                WidthRequest="76"
+                                HeightRequest="50"
+                                VerticalOptions="Center">
+
+                                <Border
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 6"
+                                    BackgroundColor="#E7DFFF">
+
+                                    <Label
+                                        Text="N/A"
+                                        FontSize="12"
+                                        TextColor="#81779A"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"/>
+
+                                </Border>
+
+                                <Image
+                                    Source="{Binding FlagUrl}"
+                                    Aspect="AspectFit"/>
+
+                            </Grid>
+
+                            <!-- Country information -->
+
+                            <VerticalStackLayout
+                                Grid.Column="1"
+                                VerticalOptions="Center"
+                                Spacing="4">
+
+                                <Label
+                                    Text="{Binding CommonName}"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    LineBreakMode="TailTruncation"
+                                    TextColor="{AppThemeBinding Light=#382D69, Dark=White}"/>
+
+                                <Label
+                                    Text="{Binding CapitalName}"
+                                    FontSize="14"
+                                    TextColor="{AppThemeBinding Light=#81779A, Dark=#B9B0D1}"/>
+
+                                <Label
+                                    Text="{Binding Region, TargetNullValue=Unknown}"
+                                    FontSize="12"
+                                    TextColor="{AppThemeBinding Light=#7351DF, Dark=#A58AFB}"/>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
 
 </ContentPage>
