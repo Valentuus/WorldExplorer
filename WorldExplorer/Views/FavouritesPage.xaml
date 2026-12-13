@@ -1,12 +1,166 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="WorldExplorer.Views.FavouritesPage"
-             Title="FavouritesPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:WorldExplorer.Models"
+    x:Class="WorldExplorer.Views.FavouritesPage"
+    Title="Favourites"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False"
+    ControlTemplate="{StaticResource MainPageTemplate}"
+    BackgroundColor="{AppThemeBinding Light=#F5F3FF, Dark=#1D1930}">
+
+    <Grid
+        RowDefinitions="Auto,Auto,Auto,*"
+        Padding="20"
+        RowSpacing="16"
+        MaximumWidthRequest="1000"
+        HorizontalOptions="Fill">
+
+        <!-- Back button -->
+
+        <Button
+            Grid.Row="0"
+            Text="← Back"
+            HorizontalOptions="Start"
+            BackgroundColor="Transparent"
+            TextColor="{AppThemeBinding Light=#7351DF, Dark=#A58AFB}"
+            Clicked="Back_Clicked"/>
+
+        <!-- Page header -->
+
+        <VerticalStackLayout Grid.Row="1" Spacing="6">
+
+            <Label
+                Text="Your favourites"
+                FontSize="32"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light=#7351DF, Dark=#A58AFB}"/>
+
+            <Label
+                Text="All your favourite places in one location."
+                FontSize="15"
+                TextColor="{AppThemeBinding Light=#81779A, Dark=#B9B0D1}"/>
+
+        </VerticalStackLayout>
+
+        <!-- Loading and status -->
+
+        <VerticalStackLayout Grid.Row="2" Spacing="8">
+
+            <ActivityIndicator
+                x:Name="LoadingIndicator"
+                IsVisible="False"
+                IsRunning="False"
+                Color="#7351DF"/>
+
+            <Label
+                x:Name="StatusLabel"
+                FontSize="15"
+                TextColor="{AppThemeBinding Light=#81779A, Dark=#B9B0D1}"/>
+
+        </VerticalStackLayout>
+
+        <!-- Favourite countries -->
+
+        <CollectionView
+            Grid.Row="3"
+            x:Name="FavouritesList"
+            SelectionMode="Single"
+            SelectionChanged="Country_Selected">
+
+            <CollectionView.ItemsLayout>
+
+                <LinearItemsLayout
+                    Orientation="Vertical"
+                    ItemSpacing="10"/>
+
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate x:DataType="models:Country">
+
+                    <Border
+                        Padding="14"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 16"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#302847}">
+
+                        <Grid
+                            ColumnDefinitions="76,*,Auto"
+                            ColumnSpacing="16">
+
+                            <!-- Country flag -->
+
+                            <Grid
+                                WidthRequest="76"
+                                HeightRequest="50"
+                                VerticalOptions="Center">
+
+                                <Border
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 6"
+                                    BackgroundColor="#E7DFFF">
+
+                                    <Label
+                                        Text="N/A"
+                                        TextColor="#81779A"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"/>
+
+                                </Border>
+
+                                <Image
+                                    Source="{Binding FlagUrl}"
+                                    Aspect="AspectFit"/>
+
+                            </Grid>
+
+                            <!-- Country information -->
+
+                            <VerticalStackLayout
+                                Grid.Column="1"
+                                VerticalOptions="Center"
+                                Spacing="4">
+
+                                <Label
+                                    Text="{Binding CommonName}"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light=#382D69, Dark=White}"/>
+
+                                <Label
+                                    Text="{Binding CapitalName}"
+                                    FontSize="14"
+                                    TextColor="{AppThemeBinding Light=#81779A, Dark=#B9B0D1}"/>
+
+                                <Label
+                                    Text="{Binding Region}"
+                                    FontSize="12"
+                                    TextColor="{AppThemeBinding Light=#7351DF, Dark=#A58AFB}"/>
+
+                            </VerticalStackLayout>
+
+                            <!-- Favourite indicator -->
+
+                            <Label
+                                Grid.Column="2"
+                                Text="♥"
+                                FontSize="26"
+                                TextColor="#E37498"
+                                VerticalOptions="Center"/>
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
 </ContentPage>
