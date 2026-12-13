@@ -1,12 +1,237 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="WorldExplorer.Views.QuizPage"
-             Title="QuizPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="WorldExplorer.Views.QuizPage"
+    Title="Quiz"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False"
+    ControlTemplate="{StaticResource MainPageTemplate}"
+    BackgroundColor="{AppThemeBinding Light=#F5F3FF, Dark=#1D1930}">
+
+    <ContentPage.Resources>
+
+        <Style x:Key="AnswerButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#E7DFFF"/>
+            <Setter Property="TextColor" Value="#382D69"/>
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="15"/>
+            <Setter Property="MinimumHeightRequest" Value="58"/>
+            <Setter Property="Padding" Value="12"/>
+        </Style>
+
+    </ContentPage.Resources>
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="18"
+            MaximumWidthRequest="700"
+            HorizontalOptions="Fill">
+
+            <!-- Navigation -->
+
+            <Button
+                Text="← Back"
+                HorizontalOptions="Start"
+                BackgroundColor="Transparent"
+                TextColor="{AppThemeBinding Light=#7351DF, Dark=#A58AFB}"
+                Clicked="Back_Clicked"/>
+
+            <!-- Quiz title -->
+
+            <Label
+                x:Name="QuizTitle"
+                FontSize="30"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light=#7351DF, Dark=#A58AFB}"/>
+
+            <!-- Loading and errors -->
+
+            <ActivityIndicator
+                x:Name="LoadingIndicator"
+                IsVisible="False"
+                IsRunning="False"
+                Color="#7351DF"/>
+
+            <Label
+                x:Name="StatusLabel"
+                IsVisible="False"
+                HorizontalTextAlignment="Center"
+                TextColor="{AppThemeBinding Light=#81779A, Dark=#B9B0D1}"/>
+
+            <Button
+                x:Name="RetryButton"
+                Text="Try again"
+                BackgroundColor="#7351DF"
+                TextColor="White"
+                CornerRadius="14"
+                IsVisible="False"
+                Clicked="Retry_Clicked"/>
+
+            <!-- Active quiz -->
+
+            <VerticalStackLayout
+                x:Name="QuizPanel"
+                IsVisible="False"
+                Spacing="16">
+
+                <!-- Question progress and current score -->
+
+                <Grid ColumnDefinitions="*,Auto">
+
+                    <Label
+                        x:Name="QuestionNumberLabel"
+                        FontSize="15"
+                        FontAttributes="Bold"
+                        TextColor="{AppThemeBinding Light=#7351DF, Dark=#A58AFB}"/>
+
+                    <Label
+                        Grid.Column="1"
+                        x:Name="ScoreLabel"
+                        FontSize="15"
+                        FontAttributes="Bold"
+                        TextColor="{AppThemeBinding Light=#367740, Dark=#8FE0A3}"/>
+
+                </Grid>
+
+                <ProgressBar
+                    x:Name="QuizProgress"
+                    Progress="0"
+                    ProgressColor="#9270EA"/>
+
+                <!-- Question card -->
+
+                <Border
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 20"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#302847}"
+                    Padding="22">
+
+                    <VerticalStackLayout Spacing="20">
+
+                        <Image
+                            x:Name="FlagImage"
+                            HeightRequest="150"
+                            Aspect="AspectFit"
+                            IsVisible="False"/>
+
+                        <Label
+                            x:Name="QuestionLabel"
+                            FontSize="23"
+                            FontAttributes="Bold"
+                            HorizontalTextAlignment="Center"
+                            TextColor="{AppThemeBinding Light=#382D69, Dark=White}"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- Answer options -->
+
+                <Button
+                    x:Name="AnswerButton1"
+                    Style="{StaticResource AnswerButtonStyle}"
+                    Clicked="Answer_Clicked"/>
+
+                <Button
+                    x:Name="AnswerButton2"
+                    Style="{StaticResource AnswerButtonStyle}"
+                    Clicked="Answer_Clicked"/>
+
+                <Button
+                    x:Name="AnswerButton3"
+                    Style="{StaticResource AnswerButtonStyle}"
+                    Clicked="Answer_Clicked"/>
+
+                <Button
+                    x:Name="AnswerButton4"
+                    Style="{StaticResource AnswerButtonStyle}"
+                    Clicked="Answer_Clicked"/>
+
+                <!-- Answer feedback -->
+
+                <Label
+                    x:Name="FeedbackLabel"
+                    FontSize="17"
+                    FontAttributes="Bold"
+                    HorizontalTextAlignment="Center"
+                    IsVisible="False"/>
+
+                <Button
+                    x:Name="NextButton"
+                    Text="Next question"
+                    BackgroundColor="#7351DF"
+                    TextColor="White"
+                    CornerRadius="15"
+                    HeightRequest="54"
+                    IsVisible="False"
+                    Clicked="Next_Clicked"/>
+
+            </VerticalStackLayout>
+
+            <!-- Final quiz result -->
+
+            <Border
+                x:Name="ResultPanel"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 24"
+                BackgroundColor="{AppThemeBinding Light=White, Dark=#302847}"
+                Padding="28"
+                IsVisible="False">
+
+                <VerticalStackLayout Spacing="20">
+
+                    <Label
+                        Text="Quiz complete!"
+                        FontSize="28"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center"
+                        TextColor="{AppThemeBinding Light=#7351DF, Dark=#A58AFB}"/>
+
+                    <Label
+                        x:Name="FinalScoreLabel"
+                        FontSize="60"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center"
+                        TextColor="{AppThemeBinding Light=#382D69, Dark=White}"/>
+
+                    <Label
+                        x:Name="PercentageLabel"
+                        FontSize="24"
+                        HorizontalTextAlignment="Center"
+                        TextColor="{AppThemeBinding Light=#7351DF, Dark=#A58AFB}"/>
+
+                    <Label
+                        x:Name="ResultMessageLabel"
+                        FontSize="18"
+                        HorizontalTextAlignment="Center"
+                        TextColor="{AppThemeBinding Light=#81779A, Dark=#B9B0D1}"/>
+
+                    <Button
+                        Text="Play again"
+                        BackgroundColor="#7351DF"
+                        TextColor="White"
+                        CornerRadius="15"
+                        HeightRequest="54"
+                        Clicked="PlayAgain_Clicked"/>
+
+                    <Button
+                        Text="Back to Play"
+                        BackgroundColor="#E7DFFF"
+                        TextColor="#382D69"
+                        CornerRadius="15"
+                        HeightRequest="54"
+                        Clicked="PlayPage_Clicked"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
 </ContentPage>

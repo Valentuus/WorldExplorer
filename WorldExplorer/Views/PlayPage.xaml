@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage 
+<ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="WorldExplorer.Views.PlayPage"
@@ -8,10 +8,114 @@
     Shell.TabBarIsVisible="False"
     ControlTemplate="{StaticResource MainPageTemplate}"
     BackgroundColor="{AppThemeBinding Light=#F5F3FF, Dark=#1D1930}">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="20"
+            MaximumWidthRequest="850"
+            HorizontalOptions="Fill">
+
+            <Label
+                Text="Let's play!"
+                FontSize="34"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light=#7351DF, Dark=#A58AFB}"/>
+
+            <Label
+                Text="Challenge your geography knowledge."
+                FontSize="16"
+                TextColor="{AppThemeBinding Light=#81779A, Dark=#B9B0D1}"/>
+
+            <!-- Guess the Flag -->
+
+            <Border
+                BackgroundColor="#D8ECFF"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 20"
+                Padding="22">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="⚑"
+                           FontSize="40"
+                           TextColor="#2766AA"/>
+
+                    <Label
+                        Text="Guess the Flag"
+                        FontSize="26"
+                        FontAttributes="Bold"
+                        TextColor="#2766AA"/>
+
+                    <Label
+                        Text="Can you recognise countries by their flags?"
+                        FontSize="16"
+                        TextColor="#2766AA"/>
+
+                    <Label
+                        Text="10 questions • 4 options"
+                        FontSize="14"
+                        TextColor="#2766AA"/>
+
+                    <Button
+                        Text="Start challenge"
+                        BackgroundColor="#2766AA"
+                        TextColor="White"
+                        CornerRadius="14"
+                        HeightRequest="50"
+                        CommandParameter="flags"
+                        Clicked="Quiz_Clicked"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <!-- Capital Challenge -->
+
+            <Border
+                BackgroundColor="#D3F0D4"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 20"
+                Padding="22">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="★"
+                           FontSize="40"
+                           TextColor="#367740"/>
+
+                    <Label
+                        Text="Capital Challenge"
+                        FontSize="26"
+                        FontAttributes="Bold"
+                        TextColor="#367740"/>
+
+                    <Label
+                        Text="Test your knowledge of world capitals."
+                        FontSize="16"
+                        TextColor="#367740"/>
+
+                    <Label
+                        Text="10 questions • 4 options"
+                        FontSize="14"
+                        TextColor="#367740"/>
+
+                    <Button
+                        Text="Start challenge"
+                        BackgroundColor="#367740"
+                        TextColor="White"
+                        CornerRadius="14"
+                        HeightRequest="50"
+                        CommandParameter="capitals"
+                        Clicked="Quiz_Clicked"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
 </ContentPage>
