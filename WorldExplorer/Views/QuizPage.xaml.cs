@@ -277,7 +277,6 @@ namespace WorldExplorer.Views
             NextButton.IsVisible = true;
         }
 
-
         private async void Next_Clicked(
             object sender, EventArgs e)
         {
@@ -292,7 +291,7 @@ namespace WorldExplorer.Views
 
             if (_currentIndex >= _questions.Count)
             {
-                FinishQuiz();
+                await FinishQuizAsync();
                 return;
             }
 
@@ -300,8 +299,15 @@ namespace WorldExplorer.Views
         }
 
 
-        private void FinishQuiz()
+        // Display and save final quiz results
+
+        private async Task FinishQuizAsync()
         {
+            if (_isBusy)
+                return;
+
+            _isBusy = true;
+
             QuizPanel.IsVisible = false;
 
             FlagImage.Source = null;
@@ -336,7 +342,37 @@ namespace WorldExplorer.Views
                     "Keep exploring and try again!";
             }
 
-            ResultPanel.IsVisible = true;
+            try
+            {
+                SetLoading(true);
+
+                QuizResult result = new QuizResult
+                {
+                    Mode = _mode,
+                    Score = _score,
+                    TotalQuestions = _questions.Count,
+                    CompletedAt = DateTimeOffset.Now
+                };
+
+                await QuizResultsService.SaveResultAsync(result);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+
+                await DisplayAlertAsync(
+                    "Storage error",
+                    "Your quiz is complete, but the result could not be saved.",
+                    "OK");
+            }
+            finally
+            {
+                SetLoading(false);
+
+                ResultPanel.IsVisible = true;
+
+                _isBusy = false;
+            }
         }
 
 
