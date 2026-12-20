@@ -1,17 +1,339 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage 
+<ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:WorldExplorer.Models"
     x:Class="WorldExplorer.Views.ResultsPage"
     Title="Results"
     Shell.NavBarIsVisible="False"
     Shell.TabBarIsVisible="False"
     ControlTemplate="{StaticResource MainPageTemplate}"
     BackgroundColor="{AppThemeBinding Light=#F5F3FF, Dark=#1D1930}">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+
+    <ContentPage.Resources>
+
+        <Style x:Key="StatsCard" TargetType="Border">
+            <Setter Property="StrokeThickness" Value="0"/>
+            <Setter Property="StrokeShape" Value="RoundRectangle 18"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
+
+        <Style x:Key="StatsTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+        </Style>
+
+        <Style x:Key="StatsValue" TargetType="Label">
+            <Setter Property="FontSize" Value="28"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+        </Style>
+
+    </ContentPage.Resources>
+
+    <Grid
+        RowDefinitions="Auto,Auto,*"
+        Padding="20"
+        RowSpacing="14"
+        MaximumWidthRequest="1000"
+        HorizontalOptions="Fill">
+
+        <!-- Page header -->
+
+        <VerticalStackLayout Grid.Row="0" Spacing="6">
+
+            <Label
+                Text="Your results"
+                FontSize="32"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light=#7351DF, Dark=#A58AFB}"/>
+
+            <Label
+                Text="Track your progress and improve your knowledge."
+                FontSize="15"
+                TextColor="{AppThemeBinding Light=#81779A, Dark=#B9B0D1}"/>
+
+        </VerticalStackLayout>
+
+        <!-- Quiz filter -->
+
+        <Border
+            Grid.Row="1"
+            Padding="12,4"
+            StrokeThickness="0"
+            StrokeShape="RoundRectangle 14"
+            BackgroundColor="{AppThemeBinding Light=White, Dark=#302847}">
+
+            <Picker
+                x:Name="ModePicker"
+                Title="Select quiz type"
+                FontSize="16"
+                TextColor="{AppThemeBinding Light=#382D69, Dark=White}"
+                SelectedIndexChanged="ModePicker_Changed"/>
+
+        </Border>
+
+        <!-- Statistics and history -->
+
+        <CollectionView
+            Grid.Row="2"
+            x:Name="ResultsList"
+            SelectionMode="None">
+
+            <CollectionView.Header>
+
+                <VerticalStackLayout Spacing="16"
+                                     Padding="0,0,0,12">
+
+                    <!-- Statistics cards -->
+
+                    <Grid
+                        ColumnDefinitions="*,*"
+                        RowDefinitions="Auto,Auto"
+                        ColumnSpacing="12"
+                        RowSpacing="12">
+
+                        <!-- Games played -->
+
+                        <Border
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Style="{StaticResource StatsCard}"
+                            BackgroundColor="#D8ECFF">
+
+                            <VerticalStackLayout Spacing="8">
+
+                                <Label
+                                    Text="Games played"
+                                    Style="{StaticResource StatsTitle}"
+                                    TextColor="#2766AA"/>
+
+                                <Label
+                                    x:Name="GamesPlayedLabel"
+                                    Text="0"
+                                    Style="{StaticResource StatsValue}"
+                                    TextColor="#2766AA"/>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                        <!-- Best score -->
+
+                        <Border
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Style="{StaticResource StatsCard}"
+                            BackgroundColor="#D3F0D4">
+
+                            <VerticalStackLayout Spacing="8">
+
+                                <Label
+                                    Text="Best score"
+                                    Style="{StaticResource StatsTitle}"
+                                    TextColor="#367740"/>
+
+                                <Label
+                                    x:Name="BestScoreLabel"
+                                    Text="0%"
+                                    Style="{StaticResource StatsValue}"
+                                    TextColor="#367740"/>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                        <!-- Average score -->
+
+                        <Border
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            Style="{StaticResource StatsCard}"
+                            BackgroundColor="#FFE1B9">
+
+                            <VerticalStackLayout Spacing="8">
+
+                                <Label
+                                    Text="Average score"
+                                    Style="{StaticResource StatsTitle}"
+                                    TextColor="#A76020"/>
+
+                                <Label
+                                    x:Name="AverageScoreLabel"
+                                    Text="0%"
+                                    Style="{StaticResource StatsValue}"
+                                    TextColor="#A76020"/>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                        <!-- Correct answers -->
+
+                        <Border
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Style="{StaticResource StatsCard}"
+                            BackgroundColor="#F4D7ED">
+
+                            <VerticalStackLayout Spacing="8">
+
+                                <Label
+                                    Text="Correct answers"
+                                    Style="{StaticResource StatsTitle}"
+                                    TextColor="#9F438A"/>
+
+                                <Label
+                                    x:Name="CorrectAnswersLabel"
+                                    Text="0 / 0"
+                                    Style="{StaticResource StatsValue}"
+                                    TextColor="#9F438A"/>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </Grid>
+
+                    <!-- Average progress -->
+
+                    <Border
+                        Padding="18"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 18"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#302847}">
+
+                        <VerticalStackLayout Spacing="12">
+
+                            <Label
+                                Text="Overall performance"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="{AppThemeBinding Light=#382D69, Dark=White}"/>
+
+                            <ProgressBar
+                                x:Name="PerformanceBar"
+                                Progress="0"
+                                ProgressColor="#9270EA"/>
+
+                            <Label
+                                x:Name="PerformanceLabel"
+                                Text="Complete a quiz to see your progress."
+                                FontSize="14"
+                                TextColor="{AppThemeBinding Light=#81779A, Dark=#B9B0D1}"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <!-- History header -->
+
+                    <Label
+                        Text="Game history"
+                        FontSize="23"
+                        FontAttributes="Bold"
+                        TextColor="{AppThemeBinding Light=#382D69, Dark=White}"/>
+
+                    <ActivityIndicator
+                        x:Name="LoadingIndicator"
+                        IsVisible="False"
+                        IsRunning="False"
+                        Color="#7351DF"/>
+
+                    <Label
+                        x:Name="StatusLabel"
+                        FontSize="15"
+                        TextColor="{AppThemeBinding Light=#81779A, Dark=#B9B0D1}"/>
+
+                </VerticalStackLayout>
+
+            </CollectionView.Header>
+
+            <!-- History layout -->
+
+            <CollectionView.ItemsLayout>
+
+                <LinearItemsLayout
+                    Orientation="Vertical"
+                    ItemSpacing="10"/>
+
+            </CollectionView.ItemsLayout>
+
+            <!-- Individual quiz results -->
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate x:DataType="models:QuizResult">
+
+                    <Border
+                        Padding="16"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 16"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#302847}">
+
+                        <Grid
+                            ColumnDefinitions="*,Auto"
+                            ColumnSpacing="12">
+
+                            <!-- Quiz name and date -->
+
+                            <VerticalStackLayout
+                                Grid.Column="0"
+                                Spacing="6"
+                                VerticalOptions="Center">
+
+                                <Label
+                                    Text="{Binding ModeName}"
+                                    FontSize="17"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light=#382D69, Dark=White}"/>
+
+                                <Label
+                                    Text="{Binding DateText}"
+                                    FontSize="13"
+                                    TextColor="{AppThemeBinding Light=#81779A, Dark=#B9B0D1}"/>
+
+                            </VerticalStackLayout>
+
+                            <!-- Score and percentage -->
+
+                            <Border
+                                Grid.Column="1"
+                                Padding="14,10"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12"
+                                BackgroundColor="#E7DFFF">
+
+                                <VerticalStackLayout
+                                    Spacing="3"
+                                    VerticalOptions="Center">
+
+                                    <Label
+                                        Text="{Binding PercentageText}"
+                                        FontSize="20"
+                                        FontAttributes="Bold"
+                                        HorizontalTextAlignment="Center"
+                                        TextColor="#6847DD"/>
+
+                                    <Label
+                                        Text="{Binding ScoreText}"
+                                        FontSize="13"
+                                        HorizontalTextAlignment="Center"
+                                        TextColor="#4D397F"/>
+
+                                </VerticalStackLayout>
+
+                            </Border>
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
 </ContentPage>
