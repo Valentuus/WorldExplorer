@@ -1,25 +1,28 @@
-﻿using WorldExplorer.Services;
+﻿using WorldExplorer.Views;
 
 namespace WorldExplorer
 {
-    public partial class App : Application
+    public partial class AppShell : Shell
     {
-        public App()
+        public AppShell()
         {
             InitializeComponent();
 
+            Routing.RegisterRoute(
+                nameof(CountryDetailsPage),
+                typeof(CountryDetailsPage));
 
-            SettingsService.LoadSettings();
+            Routing.RegisterRoute(
+                nameof(FavouritesPage),
+                typeof(FavouritesPage));
 
+            Routing.RegisterRoute(
+                nameof(ComparePage),
+                typeof(ComparePage));
 
-            SettingsService.ApplyTheme();
-        }
-
-
-        protected override Window CreateWindow(
-            IActivationState? activationState)
-        {
-            return new Window(new AppShell());
+            Routing.RegisterRoute(
+                nameof(QuizPage),
+                typeof(QuizPage));
         }
     }
 }

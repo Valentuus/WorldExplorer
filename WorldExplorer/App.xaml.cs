@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using WorldExplorer.Services;
 
 namespace WorldExplorer
 {
@@ -7,9 +7,14 @@ namespace WorldExplorer
         public App()
         {
             InitializeComponent();
+
+            SettingsService.LoadSettings();
+
+            SettingsService.ApplyTheme();
         }
 
-        protected override Window CreateWindow(IActivationState? activationState)
+        protected override Window CreateWindow(
+            IActivationState? activationState)
         {
             return new Window(new AppShell());
         }
