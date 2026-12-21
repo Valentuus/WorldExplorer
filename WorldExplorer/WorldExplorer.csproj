@@ -74,6 +74,9 @@
 	  <MauiXaml Update="Controls\BottomNavigationBar.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Controls\ProfileAvatar.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Views\ComparePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

@@ -247,5 +247,97 @@ namespace WorldExplorer.Views
 
             await SaveSettingsAsync(new AppSettings());
         }
+        // Select a custom profile picture
+
+        private async void ChooseImage_Clicked(
+            object? sender, EventArgs e)
+        {
+            ChooseImageButton.IsEnabled = false;
+            RemoveImageButton.IsEnabled = false;
+
+            try
+            {
+                bool selected =
+                    await ProfileImageService.PickImageAsync();
+
+                if (selected)
+                {
+                    await DisplayAlertAsync(
+                        "Profile picture",
+                        "Your profile picture has been updated.",
+                        "OK");
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                // The user cancelled the file picker
+            }
+            catch (InvalidDataException ex)
+            {
+                await DisplayAlertAsync(
+                    "Invalid image",
+                    ex.Message,
+                    "OK");
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+
+                await DisplayAlertAsync(
+                    "Error",
+                    "Unable to select or save the image.",
+                    "OK");
+            }
+            finally
+            {
+                ChooseImageButton.IsEnabled = true;
+                RemoveImageButton.IsEnabled = true;
+            }
+        }
+
+
+        // Remove the saved profile picture
+
+        private async void RemoveImage_Clicked(
+            object? sender, EventArgs e)
+        {
+            if (!ProfileImageService.HasImage())
+            {
+                await DisplayAlertAsync(
+                    "Profile picture",
+                    "You have not selected a profile picture yet.",
+                    "OK");
+
+                return;
+            }
+
+            bool confirm = await DisplayAlertAsync(
+                "Remove photo",
+                "Do you want to remove your profile picture?",
+                "Remove",
+                "Cancel");
+
+            if (!confirm)
+                return;
+
+            try
+            {
+                ProfileImageService.RemoveImage();
+
+                await DisplayAlertAsync(
+                    "Profile picture",
+                    "Your profile picture has been removed.",
+                    "OK");
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+
+                await DisplayAlertAsync(
+                    "Error",
+                    "Unable to remove the profile picture.",
+                    "OK");
+            }
+        }
     }
 }
