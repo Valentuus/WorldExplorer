@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage 
+<ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="WorldExplorer.Views.SettingsPage"
@@ -8,10 +8,203 @@
     Shell.TabBarIsVisible="False"
     ControlTemplate="{StaticResource MainPageTemplate}"
     BackgroundColor="{AppThemeBinding Light=#F5F3FF, Dark=#1D1930}">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+
+    <ContentPage.Resources>
+
+        <Style x:Key="SettingsCard" TargetType="Border">
+            <Setter Property="StrokeThickness" Value="0"/>
+            <Setter Property="StrokeShape"
+                    Value="RoundRectangle 18"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="BackgroundColor"
+                    Value="{AppThemeBinding Light=White,
+                    Dark=#302847}"/>
+        </Style>
+
+        <Style x:Key="SettingsTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="19"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="TextColor"
+                    Value="{AppThemeBinding Light=#382D69,
+                    Dark=White}"/>
+        </Style>
+
+        <Style x:Key="SettingsDescription" TargetType="Label">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="TextColor"
+                    Value="{AppThemeBinding Light=#81779A,
+                    Dark=#B9B0D1}"/>
+        </Style>
+
+        <Style x:Key="SettingsPicker" TargetType="Picker">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="TextColor"
+                    Value="{AppThemeBinding Light=#7351DF,
+                    Dark=#A58AFB}"/>
+        </Style>
+
+    </ContentPage.Resources>
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="16"
+            MaximumWidthRequest="850"
+            HorizontalOptions="Fill">
+
+            <!-- Page header -->
+
+            <Label
+                Text="Settings"
+                FontSize="32"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light=#7351DF,
+                Dark=#A58AFB}"/>
+
+            <Label
+                Text="Personalise your GeoQuest experience."
+                Style="{StaticResource SettingsDescription}"/>
+
+            <!-- Appearance -->
+
+            <Border Style="{StaticResource SettingsCard}">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="Appearance"
+                        Style="{StaticResource SettingsTitle}"/>
+
+                    <Label
+                        Text="Choose your preferred application theme."
+                        Style="{StaticResource SettingsDescription}"/>
+
+                    <Picker
+                        x:Name="ThemePicker"
+                        Title="Select theme"
+                        Style="{StaticResource SettingsPicker}"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <!-- Quiz settings -->
+
+            <Border Style="{StaticResource SettingsCard}">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="Quiz length"
+                        Style="{StaticResource SettingsTitle}"/>
+
+                    <Label
+                        Text="Choose the number of questions per quiz."
+                        Style="{StaticResource SettingsDescription}"/>
+
+                    <Picker
+                        x:Name="QuestionCountPicker"
+                        Title="Select question count"
+                        Style="{StaticResource SettingsPicker}"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <!-- Default sorting -->
+
+            <Border Style="{StaticResource SettingsCard}">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="Default sorting"
+                        Style="{StaticResource SettingsTitle}"/>
+
+                    <Label
+                        Text="Choose how countries are initially sorted."
+                        Style="{StaticResource SettingsDescription}"/>
+
+                    <Picker
+                        x:Name="SortPicker"
+                        Title="Select sorting method"
+                        Style="{StaticResource SettingsPicker}"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <!-- Default region -->
+
+            <Border Style="{StaticResource SettingsCard}">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="Default region"
+                        Style="{StaticResource SettingsTitle}"/>
+
+                    <Label
+                        Text="Choose the initial region in Explore."
+                        Style="{StaticResource SettingsDescription}"/>
+
+                    <Picker
+                        x:Name="RegionPicker"
+                        Title="Select region"
+                        Style="{StaticResource SettingsPicker}"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <!-- Save settings -->
+
+            <Button
+                x:Name="SaveButton"
+                Text="Save settings"
+                BackgroundColor="#7351DF"
+                TextColor="White"
+                FontSize="17"
+                FontAttributes="Bold"
+                CornerRadius="16"
+                HeightRequest="55"
+                Clicked="Save_Clicked"/>
+
+            <!-- Reset settings -->
+
+            <Button
+                x:Name="ResetButton"
+                Text="Reset to defaults"
+                BackgroundColor="#E7DFFF"
+                TextColor="#4D329F"
+                FontSize="16"
+                FontAttributes="Bold"
+                CornerRadius="16"
+                HeightRequest="50"
+                Clicked="Reset_Clicked"/>
+
+            <!-- Status message -->
+
+            <Label
+                x:Name="StatusLabel"
+                HorizontalTextAlignment="Center"
+                FontSize="15"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light=#367740,
+                Dark=#8FE0A3}"/>
+
+            <!-- Application information -->
+
+            <Label
+                Text="GeoQuest • Version 1.0"
+                HorizontalTextAlignment="Center"
+                FontSize="13"
+                TextColor="{AppThemeBinding Light=#81779A,
+                Dark=#B9B0D1}"/>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
 </ContentPage>
