@@ -1,5 +1,5 @@
-
 using System.Diagnostics;
+using WorldExplorer.Services;
 
 namespace WorldExplorer.Views
 {
@@ -11,6 +11,26 @@ namespace WorldExplorer.Views
         {
             InitializeComponent();
         }
+
+
+        // Update question count from application settings
+
+        protected override void OnAppearing()
+        {
+            base.OnAppearing();
+
+            int questionCount =
+                SettingsService.Current.QuestionCount;
+
+            FlagQuestionCountLabel.Text =
+                $"{questionCount} questions • 4 options";
+
+            CapitalQuestionCountLabel.Text =
+                $"{questionCount} questions • 4 options";
+        }
+
+
+        // Start the selected quiz
 
         private async void Quiz_Clicked(
             object sender, EventArgs e)

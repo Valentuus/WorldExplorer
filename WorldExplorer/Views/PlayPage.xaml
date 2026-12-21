@@ -17,6 +17,8 @@
             MaximumWidthRequest="850"
             HorizontalOptions="Fill">
 
+            <!-- Page header -->
+
             <Label
                 Text="Let's play!"
                 FontSize="34"
@@ -38,9 +40,10 @@
 
                 <VerticalStackLayout Spacing="12">
 
-                    <Label Text="⚑"
-                           FontSize="40"
-                           TextColor="#2766AA"/>
+                    <Label
+                        Text="⚑"
+                        FontSize="40"
+                        TextColor="#2766AA"/>
 
                     <Label
                         Text="Guess the Flag"
@@ -54,7 +57,7 @@
                         TextColor="#2766AA"/>
 
                     <Label
-                        Text="10 questions • 4 options"
+                        x:Name="FlagQuestionCountLabel"
                         FontSize="14"
                         TextColor="#2766AA"/>
 
@@ -81,9 +84,10 @@
 
                 <VerticalStackLayout Spacing="12">
 
-                    <Label Text="★"
-                           FontSize="40"
-                           TextColor="#367740"/>
+                    <Label
+                        Text="★"
+                        FontSize="40"
+                        TextColor="#367740"/>
 
                     <Label
                         Text="Capital Challenge"
@@ -97,7 +101,7 @@
                         TextColor="#367740"/>
 
                     <Label
-                        Text="10 questions • 4 options"
+                        x:Name="CapitalQuestionCountLabel"
                         FontSize="14"
                         TextColor="#367740"/>
 

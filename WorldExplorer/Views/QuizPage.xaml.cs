@@ -24,7 +24,8 @@ namespace WorldExplorer.Views
         private int _currentIndex = 0;
         private int _score = 0;
 
-        private const int QuestionCount = 10;
+        private int QuestionCount =>
+            SettingsService.Current.QuestionCount;
 
         private bool _hasStarted = false;
         private bool _answered = false;
